@@ -1,0 +1,115 @@
+{
+  "last_heartbeat_month": "2026-11",
+  "last_heartbeat_utc": "2026-11-29T00:13:01Z",
+  "schema_version": 1,
+  "sources": {
+    "cspa_restoration": {
+      "articles": [
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update October 2026",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-october-2026"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update Summer 2026",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-summer-2026"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update Spring 2026",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-spring-2026"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update December 2025",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-december-2025"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update September 2025",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-september-2025"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update Summer 2025",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-summer-2025"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Restoration Update – Spring 2025",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-spring-2025"
+        },
+        {
+          "title": "Pidgeon Point Lighthouse Restoration Update – Winter 2024",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-winter-2024"
+        },
+        {
+          "title": "At long last: Pigeon Point Lighthouse Restoration gets underway",
+          "url": "https://www.coastsidestateparks.org/articles/long-last-pigeon-point-lighthouse-restoration-gets-underway"
+        },
+        {
+          "title": "Pigeon Point Lighthouse Rehabilitation Project to Begin in Early 2024",
+          "url": "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-rehabilitation-project-begin-early-2024"
+        }
+      ],
+      "seen_urls": [
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-october-2026",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-summer-2026",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-spring-2026",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-december-2025",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-september-2025",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-summer-2025",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-spring-2025",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-restoration-update-winter-2024",
+        "https://www.coastsidestateparks.org/articles/long-last-pigeon-point-lighthouse-restoration-gets-underway",
+        "https://www.coastsidestateparks.org/articles/pigeon-point-lighthouse-rehabilitation-project-begin-early-2024"
+      ],
+      "url": "https://www.coastsidestateparks.org/pplh-restoration/"
+    },
+    "parks_pigeonpoint": {
+      "closure_notice_present": true,
+      "url": "https://www.parks.ca.gov/pigeonpoint",
+      "visiting_section_found": true,
+      "visiting_section_sha256": "7a8a4c7d47231a45cb34a8aa940e6d5fedc078fed8ece52e6b650d0357a44055",
+      "visiting_section_text": "Perched on a cliff on the central California coast, 50 miles south of San Francisco, the 115-foot Pigeon Point Lighthouse, one of the tallest lighthouses in America, has been guiding mariners since 1872. Its five-wick lard oil lamp, and first-order Fresnel lens, comprised of 1,008 prisms, was first lit at sunset, November 15, 1872. The lens stands 16 feet tall, 6 feet in diameter, and weighs 2,000 pounds. Now on display in the fog signal building, it sat in a lantern room constructed at the Lighthouse Service's general depot in New York before being shipped around the Horn. Although the original Fresnel lens is no longer in use, the lighthouse is still an active U.S. Coast Guard aid to navigation using an automated LED beacon.\nThe coastal areas surrounding Pigeon Point Light Station are rich with life. Marine mammals, such as seals and whales, can be seen regularly from shore as they pass by beyond the surf. The intertidal zone along this part of the coast, particularly in the rocky reefs that flank the light station, contains a diverse and numerous variety of plant and animal life.\nIn December 2001, a section of the iron belt course on the exterior of the lighthouse fell off. The lighthouse is closed until the structure is fully restored. Restoration started in February 2024. The lighthouse may still be viewed from the grounds. Read the official press release and visit the Lighthouse Restoration page for more information on the restoration progress.\nExplore inside the Pigeon Point Lighthouse while it's closed for restoration! CyArk, in partnership with San Mateo County, Coastside State Parks Association, and California State Parks have created a 3D, 360 degree narrated tour of the the historic buildings and grounds at Pigeon Point for the 150th anniversary of the light station. View the Virtual Tour."
+    },
+    "parks_restoration": {
+      "entries": [
+        {
+          "date": "April 2026",
+          "excerpt": "With the lower belt courses and associated masonry completed, the construction crew has moved up to the top of the lighthouse. New brick has been added around the top of the watch room to conceal the uppermost concrete bond beam. A new “nose” was mounted on the exterior lantern deck for the new railings.\nThe most complicated part of the restoration...",
+          "sha256": "028dfe1f54f672a4c079eb14d0f61f8db0e612356fb8ebd4b25dead376812561"
+        },
+        {
+          "date": "March 2026",
+          "excerpt": "As winter settled in, the masons began rebuilding the outer base of the tower. Almost 10,000 new bricks have been laid to reconstruct the lower portion that forms the support for two belt courses. The brick comes from Stiles & Hart, a Massachusetts company that has been making brick since 1893. Hundreds of buckets of mortar, mixed to the original c...",
+          "sha256": "91ae551c57b730043afc6a83a4553ebe8dd80339f34f66e48b4bb5c6093094b9"
+        },
+        {
+          "date": "September 2025",
+          "excerpt": "This summer, the amazing craftsmanship of the crew working on the rehabilitation of Pigeon Point Lighthouse is coming to life. Crumbling masonry is being diligently removed with hand tools and new bricks laid by a master mason at the base of the tower and at the upper reaches of the building.\nThe first of three circular bond beams is being construc...",
+          "sha256": "dba07a57175590f3ddeb0589eff632c7f02536aae7fbe31911e0ab0207e8586e"
+        },
+        {
+          "date": "February 2025",
+          "excerpt": "Though the holidays are behind us, there is much to celebrate at Pigeon Point Light Station State Historic Park. As 2024 came to a close, the contractors were removing all of the exterior ironwork for replacement. There was too much rust and deterioration to salvage much.\nThe best pieces of each of the three belt courses, the outer galleries, raili...",
+          "sha256": "4e824039db9c9fb72468d4c8caa08160bdef00bdf653d11690ab13b29a83d663"
+        },
+        {
+          "date": "September 2024",
+          "excerpt": "The summer has come and gone, school is back in session, and the Pigeon Point restoration project is moving full steam ahead! In June, we mentioned the myriad elements that make up this project and the need for each element to have its own plan for addressing the relevant concerns. These are submitted to the state’s historic design and construction...",
+          "sha256": "6874b4b183528c5dac48b02a7ec1be355af6fee8f22007dd1bc8d313538097e4"
+        },
+        {
+          "date": "June 25, 2024",
+          "excerpt": "With the winter rains finally over, work is beginning in earnest on the restoration of Pigeon Point lighthouse. The crew was able to take advantage of the rains to prepare the interior of the structure for hazardous materials abatement, particularly lead and asbestos, by wrapping the stairs, landings and floors. Two rings of bracket scaffolding wer...",
+          "sha256": "2470ef517cf246ae4a91b643aa0ac1e3af0d510cb53306ca290cddd3370c68ad"
+        }
+      ],
+      "section_found": true,
+      "seen_dates": [
+        "April 2026",
+        "March 2026",
+        "September 2025",
+        "February 2025",
+        "September 2024",
+        "June 25, 2024"
+      ],
+      "url": "https://www.parks.ca.gov/?page_id=28003"
+    }
+  }
+}

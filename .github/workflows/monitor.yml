@@ -1,0 +1,71 @@
+name: Pigeon Point Lighthouse Monitor
+
+on:
+  schedule:
+    # Daily at 16:00 UTC (8:00 AM PST / 9:00 AM PDT)
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run check without creating issues or committing state.json"
+        type: boolean
+        default: false
+      force_heartbeat:
+        description: "Force a monthly keepalive heartbeat commit to state.json"
+        type: boolean
+        default: false
+
+concurrency:
+  group: pigeon-point-lighthouse-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Pigeon Point Lighthouse monitor
+        id: monitor
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_ASSIGNEE: ${{ github.repository_owner }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          FORCE_HEARTBEAT: ${{ inputs.force_heartbeat == true && 'true' || 'false' }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ "$FORCE_HEARTBEAT" = "true" ]; then
+            args+=(--force-heartbeat)
+          fi
+          python3 monitor.py "${args[@]}"
+
+      - name: Commit updated baseline state
+        if: steps.monitor.outputs.state_changed == 'true' && inputs.dry_run != true
+        env:
+          COMMIT_MSG: ${{ steps.monitor.outputs.commit_message }}
+        run: |
+          if git diff --quiet state.json; then
+            echo "No diff in state.json; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "${COMMIT_MSG:-chore: update Pigeon Point Lighthouse baseline state}"
+          git push
+
+      - name: Fail job if monitor reported errors
+        if: steps.monitor.outcome == 'failure' || steps.monitor.outputs.had_errors == 'true'
+        run: |
+          echo "Monitor step encountered one or more errors (see logs above)." >&2
+          exit 1
