@@ -691,6 +691,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--init", action="store_true", help="Initialize baseline state.json without opening issues.")
     parser.add_argument("--dry-run", action="store_true", help="Fetch and diff without writing state.json or creating issues.")
     parser.add_argument("--force-heartbeat", action="store_true", help="Force a keepalive heartbeat update to state.json.")
+    parser.add_argument(
+        "--test-alert",
+        action="store_true",
+        help="Open a test GitHub Issue assigned to the owner to verify notifications (does not alter state.json).",
+    )
     args = parser.parse_args(argv)
 
     state_path = pathlib.Path(args.state_file)
@@ -793,6 +798,46 @@ def main(argv: list[str] | None = None) -> int:
             commit_message = (
                 f"chore: update baseline ({', '.join(changes['labels'])}) [{now_utc.strftime('%Y-%m-%d')}]"
             )
+    elif args.test_alert:
+        date_str = now_utc.strftime("%Y-%m-%d")
+        latest_rest_date = (
+            parsed_restoration["entries"][0]["date"]
+            if parsed_restoration and parsed_restoration.get("entries")
+            else "N/A"
+        )
+        latest_cspa = (
+            parsed_cspa["articles"][0]
+            if parsed_cspa and parsed_cspa.get("articles")
+            else None
+        )
+        latest_cspa_md = f"[{latest_cspa['title']}]({latest_cspa['url']})" if latest_cspa else "N/A"
+        closure_status = (
+            "Still closed (`closure_notice_present: true`)"
+            if parsed_main and parsed_main.get("closure_notice_present")
+            else "Closure notice NOT found"
+        )
+        title = f"🧪 Test Alert: Pigeon Point Lighthouse Monitor Verified ({date_str})"
+        body = (
+            f"This is a manual **test notification** triggered on **{now_utc.strftime('%Y-%m-%d %H:%M UTC')}** "
+            "to confirm GitHub Issue alerts and email notifications are reaching you.\n\n"
+            "## Current Live Status (No Real Changes Detected)\n"
+            f"- **[parks.ca.gov/pigeonpoint]({URL_PARKS_MAIN})**: {closure_status}\n"
+            f"- **[parks.ca.gov/?page_id=28003]({URL_PARKS_RESTORATION})**: Latest Progress Update entry is **{latest_rest_date}**\n"
+            f"- **[coastsidestateparks.org/pplh-restoration/]({URL_CSPA_RESTORATION})**: Latest article is {latest_cspa_md}\n\n"
+            "You can safely close this test issue. Future daily runs (`16:00 UTC`) will stay silent until a real change is detected.\n"
+        )
+        if args.dry_run:
+            print("[dry-run] Would create test GitHub Issue:")
+            print(body)
+        else:
+            token = os.environ.get("GITHUB_TOKEN")
+            repo = os.environ.get("GITHUB_REPOSITORY")
+            assignee = os.environ.get("ISSUE_ASSIGNEE") or (repo.split("/")[0] if repo and "/" in repo else None)
+            if token and repo:
+                issue_url = create_github_issue(repo, token, title, body, ["progress-update"], assignee)
+                print(f"[ok] Opened test GitHub Issue: {issue_url}")
+            else:
+                print("[warn] GITHUB_TOKEN or GITHUB_REPOSITORY not set; skipping test issue creation.", file=sys.stderr)
     elif needs_heartbeat:
         print(f"[heartbeat] Recording monthly keepalive heartbeat for {current_month}")
         if not args.dry_run:

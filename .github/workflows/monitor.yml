@@ -14,6 +14,10 @@ on:
         description: "Force a monthly keepalive heartbeat commit to state.json"
         type: boolean
         default: false
+      test_alert:
+        description: "Open a test GitHub Issue assigned to you to verify notifications"
+        type: boolean
+        default: false
 
 concurrency:
   group: pigeon-point-lighthouse-monitor
@@ -39,6 +43,7 @@ jobs:
           ISSUE_ASSIGNEE: ${{ github.repository_owner }}
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
           FORCE_HEARTBEAT: ${{ inputs.force_heartbeat == true && 'true' || 'false' }}
+          TEST_ALERT: ${{ inputs.test_alert == true && 'true' || 'false' }}
         run: |
           args=()
           if [ "$DRY_RUN" = "true" ]; then
@@ -46,6 +51,9 @@ jobs:
           fi
           if [ "$FORCE_HEARTBEAT" = "true" ]; then
             args+=(--force-heartbeat)
+          fi
+          if [ "$TEST_ALERT" = "true" ]; then
+            args+=(--test-alert)
           fi
           python3 monitor.py "${args[@]}"
 
