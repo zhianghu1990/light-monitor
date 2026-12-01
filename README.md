@@ -19,6 +19,7 @@ Automated daily GitHub Actions monitor (pure Python 3 standard library) that wat
 - **GitHub Issue Alerts:** When changes are detected, opens an issue assigned to the repository owner:
   - `reopening-alert`: Applied if the closure notice disappears or reopening keywords appear in newly added/changed content.
   - `progress-update`: Applied when new restoration progress entries, articles, or visiting-section updates appear.
+- **Direct Email Alerts (Optional):** Set repository secrets `SMTP_USERNAME`, `SMTP_PASSWORD` (e.g., a Google App Password), and `NOTIFY_EMAILS` (comma-separated recipients) to send direct emails via Python stdlib `smtplib` (defaults to `smtp.gmail.com:465`, overridable via `SMTP_HOST` / `SMTP_PORT`).
 - **Keepalive Heartbeat:** On the 1st of each month (or the first run of a new month), updates `last_heartbeat_month` / `last_heartbeat_utc` in `state.json` and commits it so GitHub Actions does not auto-disable scheduled workflows after 60 days of repository inactivity.
 
 ## Local Usage

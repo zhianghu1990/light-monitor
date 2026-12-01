@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import difflib
+from email.message import EmailMessage
 import hashlib
 import html
 from html.parser import HTMLParser
@@ -29,6 +30,8 @@ import json
 import os
 import pathlib
 import re
+import smtplib
+import ssl
 import sys
 import time
 import urllib.error
@@ -675,6 +678,57 @@ def create_github_issue(
     return str(resp.get("html_url", ""))
 
 
+def parse_recipient_emails(raw: str) -> list[str]:
+    """Parse a comma/semicolon/whitespace-separated list of recipient email addresses."""
+    parts = re.split(r"[,;\s]+", raw.strip())
+    return [p for p in parts if p and "@" in p]
+
+
+def send_email_notification(subject: str, body_markdown: str, issue_url: str = "") -> bool:
+    """Send an email notification using pure stdlib smtplib if SMTP secrets are configured.
+
+    Never prints credentials or email addresses to stdout/stderr (safe for public Actions logs).
+    """
+    username = (os.environ.get("SMTP_USERNAME") or "").strip()
+    # Strip spaces so pasted 16-char Google App Passwords ("xxxx xxxx xxxx xxxx") work cleanly
+    password = (os.environ.get("SMTP_PASSWORD") or "").replace(" ", "").strip()
+    recipients = parse_recipient_emails(os.environ.get("NOTIFY_EMAILS") or "")
+
+    if not username or not password or not recipients:
+        print("[info] Email notifications not configured (SMTP_USERNAME/SMTP_PASSWORD/NOTIFY_EMAILS); skipping.")
+        return False
+
+    host = (os.environ.get("SMTP_HOST") or "").strip() or "smtp.gmail.com"
+    port_raw = (os.environ.get("SMTP_PORT") or "").strip()
+    port = int(port_raw) if port_raw else 465
+
+    text_body = body_markdown
+    if issue_url:
+        text_body = f"GitHub Issue: {issue_url}\n\n{body_markdown}"
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = f"Pigeon Point Lighthouse Monitor <{username}>"
+    msg["To"] = ", ".join(recipients)
+    msg.set_content(text_body)
+
+    context = ssl.create_default_context()
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, context=context, timeout=20) as server:
+            server.login(username, password)
+            server.send_message(msg)
+    else:
+        with smtplib.SMTP(host, port, timeout=20) as server:
+            server.ehlo()
+            server.starttls(context=context)
+            server.ehlo()
+            server.login(username, password)
+            server.send_message(msg)
+
+    print(f"[ok] Sent email notification to {len(recipients)} recipient(s).")
+    return True
+
+
 def write_github_output(outputs: dict[str, str]) -> None:
     """Append key=value pairs to $GITHUB_OUTPUT when running in GitHub Actions."""
     output_path = os.environ.get("GITHUB_OUTPUT")
@@ -781,6 +835,7 @@ def main(argv: list[str] | None = None) -> int:
             print("[dry-run] Would create GitHub Issue:")
             print(body)
         else:
+            issue_url = ""
             token = os.environ.get("GITHUB_TOKEN")
             repo = os.environ.get("GITHUB_REPOSITORY")
             assignee = os.environ.get("ISSUE_ASSIGNEE") or (repo.split("/")[0] if repo and "/" in repo else None)
@@ -789,6 +844,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[ok] Opened GitHub Issue: {issue_url}")
             else:
                 print("[warn] GITHUB_TOKEN or GITHUB_REPOSITORY not set; skipping issue creation.", file=sys.stderr)
+
+            try:
+                send_email_notification(title, body, issue_url=issue_url)
+            except Exception as exc:
+                errors.append(f"email_notification: {type(exc).__name__}")
+                print(f"[error] Email notification failed: {type(exc).__name__}: {exc}", file=sys.stderr)
 
             if needs_heartbeat:
                 new_state["last_heartbeat_month"] = current_month
@@ -830,6 +891,7 @@ def main(argv: list[str] | None = None) -> int:
             print("[dry-run] Would create test GitHub Issue:")
             print(body)
         else:
+            issue_url = ""
             token = os.environ.get("GITHUB_TOKEN")
             repo = os.environ.get("GITHUB_REPOSITORY")
             assignee = os.environ.get("ISSUE_ASSIGNEE") or (repo.split("/")[0] if repo and "/" in repo else None)
@@ -838,6 +900,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[ok] Opened test GitHub Issue: {issue_url}")
             else:
                 print("[warn] GITHUB_TOKEN or GITHUB_REPOSITORY not set; skipping test issue creation.", file=sys.stderr)
+
+            try:
+                send_email_notification(title, body, issue_url=issue_url)
+            except Exception as exc:
+                errors.append(f"email_notification: {type(exc).__name__}")
+                print(f"[error] Email notification failed: {type(exc).__name__}: {exc}", file=sys.stderr)
     elif needs_heartbeat:
         print(f"[heartbeat] Recording monthly keepalive heartbeat for {current_month}")
         if not args.dry_run:
@@ -858,7 +926,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if errors:
-        print(f"[error] Completed with {len(errors)} fetch error(s).", file=sys.stderr)
+        print(f"[error] Completed with {len(errors)} error(s).", file=sys.stderr)
         return 1
     return 0
 

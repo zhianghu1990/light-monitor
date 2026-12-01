@@ -44,6 +44,11 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
           FORCE_HEARTBEAT: ${{ inputs.force_heartbeat == true && 'true' || 'false' }}
           TEST_ALERT: ${{ inputs.test_alert == true && 'true' || 'false' }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAILS: ${{ secrets.NOTIFY_EMAILS }}
         run: |
           args=()
           if [ "$DRY_RUN" = "true" ]; then

@@ -129,6 +129,51 @@ class TestPigeonPointMonitor(unittest.TestCase):
         )
         self.assertFalse(changes["has_changes"])
 
+    def test_parse_recipient_emails(self) -> None:
+        self.assertEqual(
+            monitor.parse_recipient_emails("alice@example.com, bob@example.com;  carol@example.com "),
+            ["alice@example.com", "bob@example.com", "carol@example.com"],
+        )
+        self.assertEqual(monitor.parse_recipient_emails(""), [])
+
+    def test_send_email_notification_skips_when_unconfigured(self) -> None:
+        import os
+        from unittest import mock
+
+        with mock.patch.dict(os.environ, {"SMTP_USERNAME": "", "SMTP_PASSWORD": "", "NOTIFY_EMAILS": ""}, clear=False):
+            self.assertFalse(monitor.send_email_notification("Test", "Body"))
+
+    def test_send_email_notification_uses_smtp_ssl_and_strips_password_spaces(self) -> None:
+        import os
+        from unittest import mock
+
+        fake_server = mock.MagicMock()
+        fake_ctx = mock.MagicMock()
+        fake_ctx.__enter__.return_value = fake_server
+
+        env = {
+            "SMTP_USERNAME": "sender@example.com",
+            "SMTP_PASSWORD": "abcd efgh ijkl mnop",
+            "NOTIFY_EMAILS": "recipient@example.com",
+            "SMTP_HOST": "",
+            "SMTP_PORT": "",
+        }
+        with mock.patch.dict(os.environ, env, clear=False), mock.patch(
+            "monitor.smtplib.SMTP_SSL", return_value=fake_ctx
+        ) as smtp_cls:
+            sent = monitor.send_email_notification(
+                "Alert Subject", "Body text", issue_url="https://github.com/o/r/issues/1"
+            )
+            self.assertTrue(sent)
+            smtp_cls.assert_called_once()
+            self.assertEqual(smtp_cls.call_args.args[:2], ("smtp.gmail.com", 465))
+            fake_server.login.assert_called_once_with("sender@example.com", "abcdefghijklmnop")
+            fake_server.send_message.assert_called_once()
+            sent_msg = fake_server.send_message.call_args.args[0]
+            self.assertEqual(sent_msg["Subject"], "Alert Subject")
+            self.assertEqual(sent_msg["To"], "recipient@example.com")
+            self.assertIn("https://github.com/o/r/issues/1", sent_msg.get_content())
+
 
 if __name__ == "__main__":
     unittest.main()
