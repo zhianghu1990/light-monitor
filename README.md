@@ -34,33 +34,3 @@ python3 monitor.py --dry-run
 # Re-initialize baseline state.json from live pages
 python3 monitor.py --init
 ```
-
----
-
-# Monte Cresta Dr Vacant Land Monitor (`monte_cresta/`)
-
-Automated daily GitHub Actions monitor (pure Python 3 standard library) watching Redfin's Belmont vacant-land feed for **new vacant land / residential lot listings** for sale on **Monte Cresta Dr, Belmont, CA 94002**.
-
-## How It Works
-
-- **Data Source:** Redfin public Belmont vacant-land CSV endpoint (`region_id=1362`, `region_type=6`, `status=9`, `uipt=5`).
-- **Filtering & Deduplication:** Matches Belmont vacant land / lot listings on Monte Cresta Dr (excluding single-family homes), with a tight lat/lon bounding box fallback for undisclosed/unnamed addresses. Deduplicates against [`monte_cresta/state.json`](monte_cresta/state.json) by `MLS#`, normalized Redfin URL / property ID, and specific numbered street address (so already-known baseline listings and price/status changes do not trigger alerts).
-- **Schedule:** Runs once daily at **9:00 AM PT** (`America/Los_Angeles`, DST-aware via `0 16 * * *` / `0 17 * * *` gate) via [`.github/workflows/monte-cresta-monitor.yml`](.github/workflows/monte-cresta-monitor.yml), plus manual `workflow_dispatch`.
-- **Notifications:** On new listings only, opens a GitHub Issue labeled `monte-cresta-land` assigned to the repository owner and sends an SMTP email alert (reusing `SMTP_USERNAME`, `SMTP_PASSWORD`, and `NOTIFY_EMAILS`, defaulting to `hza8816415@gmail.com`).
-- **Keepalive Heartbeat:** Records a monthly heartbeat in `monte_cresta/state.json` on the first run of each new month so GitHub Actions does not auto-disable scheduled workflows after 60 days of inactivity.
-
-## Local Usage
-
-```bash
-# Run unit tests
-python3 -m unittest discover -s monte_cresta -p 'test_*.py' -v
-
-# Dry-run against live Redfin CSV without modifying state.json or alerting
-python3 monte_cresta/monitor.py --dry-run
-
-# Re-initialize baseline state.json from known baseline + live feed
-python3 monte_cresta/monitor.py --init
-
-# Send a test alert (GitHub Issue + email if env vars are configured)
-python3 monte_cresta/monitor.py --test-alert
-```
