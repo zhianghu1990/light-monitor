@@ -1,0 +1,69 @@
+{
+  "known_listings": [
+    {
+      "address": "2939 Monte Cresta",
+      "city": "Belmont",
+      "first_seen_utc": "2026-12-19T04:47:20Z",
+      "latitude": 37.518459,
+      "longitude": -122.3115205,
+      "lot_size": "4434",
+      "mls": "ML82067239",
+      "note": "Baseline 2026-12-18 (2-parcel bundle: APN 043-232-270 + APN 043-242-020)",
+      "price": "450000",
+      "property_type": "Vacant Land",
+      "state": "CA",
+      "status": "Active",
+      "url": "https://www.redfin.com/CA/Belmont/2939-Monte-Cresta-Dr-94002/home/206964486",
+      "zip": "94002"
+    },
+    {
+      "address": "0 Monte Cresta Dr",
+      "city": "Belmont",
+      "first_seen_utc": "2026-12-19T04:47:20Z",
+      "lot_size": "9729",
+      "mls": "ML82017487",
+      "note": "Baseline 2026-12-18",
+      "price": "899000",
+      "property_type": "Vacant Land",
+      "state": "CA",
+      "status": "Pending/Contingent",
+      "url": "",
+      "zip": "94002"
+    },
+    {
+      "address": "0 Monte Cresta Dr",
+      "city": "Belmont",
+      "first_seen_utc": "2026-12-19T04:47:20Z",
+      "lot_size": "6120",
+      "mls": "ML82059332",
+      "note": "Baseline 2026-12-18",
+      "price": "65000",
+      "property_type": "Vacant Land",
+      "state": "CA",
+      "status": "Contingent",
+      "url": "",
+      "zip": "94002"
+    }
+  ],
+  "last_heartbeat_month": "2026-12",
+  "last_heartbeat_utc": "2026-12-19T04:47:20Z",
+  "monitor": "monte-cresta-vacant-land",
+  "schema_version": 1,
+  "seen_addresses": [
+    "2939 monte cresta"
+  ],
+  "seen_fallbacks": [],
+  "seen_mls": [
+    "ML82067239",
+    "ML82017487",
+    "ML82059332"
+  ],
+  "seen_redfin_ids": [
+    "206964486"
+  ],
+  "seen_urls": [
+    "https://www.redfin.com/CA/Belmont/2939-Monte-Cresta-Dr-94002/home/206964486"
+  ],
+  "source_url": "https://www.redfin.com/stingray/api/gis-csv?al=1&num_homes=350&region_id=1362&region_type=6&status=9&uipt=5",
+  "target": "Monte Cresta Dr, Belmont, CA 94002"
+}
